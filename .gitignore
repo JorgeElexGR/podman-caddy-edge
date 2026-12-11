@@ -1,0 +1,23 @@
+# Local data, secrets, and generated state
+edge/
+data/
+config/
+*.env
+.env.*
+!.env.example
+*.bak
+*.log
+*.tar.gz
+*.zip
+*.pem
+*.key
+
+# Local Podman/Quadlet state
+.containers/
+volumes/
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/

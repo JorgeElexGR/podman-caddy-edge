@@ -1,0 +1,19 @@
+[Unit]
+Description=Caddy edge (rootless pod)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/caddy:2.10-alpine
+ContainerName=caddy
+Pod=edge.pod
+Volume=%h/edge/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+Volume=%h/edge/data:/data:Z
+Volume=%h/edge/config:/config:Z
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

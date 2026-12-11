@@ -1,0 +1,28 @@
+{
+	http_port 8080
+	https_port 8443
+	admin off
+}
+
+# Public domain behind a port forward: 80 -> 8080 and 443 -> 8443.
+# Replace app.example.com with your domain before deploying.
+app.example.com {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8090 {
+		health_uri /health
+		health_interval 30s
+		health_timeout 3s
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

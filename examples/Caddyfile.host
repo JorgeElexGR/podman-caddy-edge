@@ -1,0 +1,26 @@
+{
+	admin off
+}
+
+# Rootful host Caddy on :80/:443. Backends are rootless and publish on loopback.
+# Replace app.example.com and the backend port before deploying.
+app.example.com {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:18100 {
+		health_uri /health
+		health_interval 30s
+		health_timeout 3s
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

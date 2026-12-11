@@ -1,0 +1,8 @@
+[Unit]
+Description=Rootless edge pod (Caddy + app)
+Documentation=https://github.com/JorgeElexGR/podman-caddy-edge
+
+[Pod]
+PodName=edge
+PublishPort=127.0.0.1:8080:8080
+PublishPort=127.0.0.1:8443:8443

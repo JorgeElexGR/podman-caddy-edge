@@ -1,0 +1,14 @@
+[Unit]
+Description=Demo app behind Caddy (rootless pod)
+After=network-online.target
+
+[Container]
+Image=docker.io/traefik/whoami:v1.10.3
+ContainerName=app
+Pod=edge.pod
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,28 @@
+{
+	http_port 8080
+	https_port 8443
+	admin off
+}
+
+# Lab only: Caddy's internal CA. Use curl -k or trust the CA in a dedicated profile.
+https://localhost {
+	tls internal
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:80 {
+		health_uri /
+		health_interval 30s
+		health_timeout 3s
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
